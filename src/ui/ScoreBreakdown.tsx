@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { useGameStore } from '../state/store';
 import { ITEM_DEFS_MAP } from '../game/itemDefs';
 import { RunResult } from '../game/types';
 

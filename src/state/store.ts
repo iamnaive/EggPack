@@ -1,8 +1,7 @@
 import { create } from 'zustand';
 import { Grid, Cell, RunResult } from '../game/types';
 import { DraftEntry } from '../game/draft';
-import { ItemDef } from '../game/itemDefs';
-import { getDaySeed, createRNG } from '../game/rng';
+import { getDaySeed } from '../game/rng';
 import { generateDailyPool, distributeRounds } from '../game/draft';
 import { simulate } from '../game/sim';
 
@@ -230,7 +229,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     );
 
     // Return items to draft
-    const { draft, roundDistributions } = get();
+    const { roundDistributions } = get();
     const roundDraft = roundDistributions[currentRound - 1] || [];
     const newDraft = [...roundDraft];
 

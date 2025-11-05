@@ -1,4 +1,4 @@
-import { ItemDef, ITEM_DEFS, Rarity } from './itemDefs';
+import { ITEM_DEFS, Rarity } from './itemDefs';
 import { createRNG, weightedChoice } from './rng';
 
 const RARITY_WEIGHTS: Record<Rarity, number> = {

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useGameStore } from './state/store';
 import { GameHeader } from './ui/GameHeader';
 import { Grid } from './ui/Grid';

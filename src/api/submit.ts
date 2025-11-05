@@ -43,7 +43,7 @@ export function createMessage(seed: string, score: number, nonce: string): strin
 
 // Note: Actual wallet signing should be implemented using a Web3 library
 // This is a placeholder for the signature generation
-export async function signMessage(message: string, address: string): Promise<string> {
+export async function signMessage(_message: string, _address: string): Promise<string> {
   // TODO: Implement actual wallet signing
   // Example with ethers.js:
   // const provider = new ethers.BrowserProvider(window.ethereum);

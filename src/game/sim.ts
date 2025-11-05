@@ -1,4 +1,4 @@
-import { ItemDef, ITEM_DEFS_MAP, Effect, EffectTarget } from './itemDefs';
+import { ItemDef, ITEM_DEFS_MAP, EffectTarget } from './itemDefs';
 import { Grid, Cell, RunResult, ItemContribution, RowMultiplier, GlobalMultiplier, FlatBonus } from './types';
 
 function cloneGrid(grid: Grid): Grid {
@@ -81,11 +81,6 @@ function countEmpty(grid: Grid): number {
 
 function getItemsInRow(grid: Grid, row: number): Cell[] {
   return grid[row].filter(cell => cell.itemId);
-}
-
-function getDiversity(items: Cell[]): number {
-  const types = new Set(items.map(c => c.itemId));
-  return types.size;
 }
 
 function getTypesCount(items: Cell[]): number {
@@ -182,10 +177,11 @@ export function simulate(grid: Grid): RunResult {
           case 'pair_synergy_with_same': {
             const neighbors = getNeighborsCross(snapshot, r, c);
             const matches = neighbors.filter(n => n.itemId === cell.itemId);
-            const value = (effect.value || 0) * matches.length;
+            const effectValue = effect.value ?? 0;
+            const value = effectValue * matches.length;
             sum += value;
             if (matches.length > 0) {
-              notes.push(`${effect.value >= 0 ? '+' : ''}${effect.value}×${matches.length} pair`);
+              notes.push(`${effectValue >= 0 ? '+' : ''}${effectValue}×${matches.length} pair`);
             }
             break;
           }
@@ -230,7 +226,6 @@ export function simulate(grid: Grid): RunResult {
 
   for (let row = 0; row < 5; row++) {
     const itemsRow = getItemsInRow(snapshot, row);
-    const diversity = getDiversity(itemsRow);
     const typesCount = getTypesCount(itemsRow);
 
     // Diamond Yolk: if row has diamond_yolk and diversity >= 2 (excluding diamond_yolk itself)
